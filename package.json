@@ -1,0 +1,6 @@
+{
+  "name": "gi-tag-eligibility-filing-navigator",
+  "private": true,
+  "license": "MIT",
+  "scripts": { "test": "node --test" }
+}

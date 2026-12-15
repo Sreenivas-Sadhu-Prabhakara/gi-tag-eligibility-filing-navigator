@@ -1,0 +1,95 @@
+/* GI navigator — tool-specific layout. The shared look lives in style.css. */
+[hidden] { display:none !important; }
+.wrap > .disclaimer-top {
+  margin:22px 0 0; padding:13px 16px; font-size:.86rem; color:var(--ink-2);
+  background:var(--surface-2); border:1px solid var(--line); border-left:3px solid var(--warn);
+  border-radius:8px; max-width:none;
+}
+.formcol { display:flex; flex-direction:column; gap:22px; min-width:0; }
+.formcol section.card { margin:0; }
+.small { font-size:.85rem; color:var(--ink-3); margin:0 0 12px; }
+section.card h2 .hint { font-size:.78rem; font-weight:400; color:var(--ink-3); }
+.field > select { width:100%; }
+
+fieldset { border:none; margin:0; padding:0; min-width:0; }
+fieldset legend { padding:0; }
+.qgroup legend { display:block; font-size:.85rem; font-weight:600; color:var(--ink-2); margin-bottom:6px; }
+.chkset { margin:0 0 16px; }
+.chkset:last-child { margin-bottom:0; }
+.chkset > legend { font-size:.8rem; font-weight:600; color:var(--ink-3); text-transform:uppercase; letter-spacing:.04em; margin-bottom:8px; }
+.fsub { font-size:.78rem; font-weight:600; color:var(--ink-3); margin:0 0 6px; }
+.factorcols { display:grid; grid-template-columns:1fr; gap:14px; }
+@media (min-width:560px){ .factorcols { grid-template-columns:1fr 1fr; } }
+
+.chk { display:flex; gap:9px; align-items:flex-start; font-size:.88rem; color:var(--ink-2); padding:6px 0; line-height:1.45; }
+.chk input { accent-color:var(--tool); margin:3px 0 0; flex:none; width:16px; height:16px; }
+.chk .cl { display:block; font-family:var(--mono); font-size:.72rem; color:var(--ink-3); margin-top:2px; }
+.chk.ev { padding:9px 0; border-bottom:1px solid var(--line); }
+.chk.ev:last-child { border-bottom:none; }
+.badge { font-family:var(--mono); font-size:.66rem; font-weight:700; text-transform:uppercase; letter-spacing:.04em; padding:2px 6px; border-radius:4px; white-space:nowrap; }
+.badge.stat { background:color-mix(in srgb,var(--tool) 16%,var(--surface)); color:var(--tool-text); }
+.badge.prac { background:var(--surface-2); color:var(--ink-3); }
+
+/* gates */
+.gate { border:1px solid var(--line); border-left:4px solid var(--line-2); border-radius:9px; padding:14px 16px; margin:0 0 12px; background:var(--surface); }
+.gate:last-child { margin-bottom:0; }
+.gate > legend { float:left; width:100%; font-size:.95rem; font-weight:600; color:var(--ink); margin:0 0 10px; line-height:1.4; }
+.gate > legend + * { clear:both; }
+.gate .gn { display:inline-flex; width:20px; height:20px; border-radius:5px; background:var(--surface-2); color:var(--ink-3); font-family:var(--mono); font-size:.7rem; font-weight:700; align-items:center; justify-content:center; margin-right:6px; vertical-align:1px; }
+.gate .rule { font-size:.78rem; color:var(--ink-3); margin:10px 0 0; line-height:1.5; }
+.gate details { margin-top:8px; font-size:.84rem; }
+.gate details summary { cursor:pointer; color:var(--ink-3); font-size:.8rem; }
+.gate details p { margin:8px 0 0; color:var(--ink-2); line-height:1.55; }
+.gate.g-ok { border-left-color:var(--ok); }
+.gate.g-bad { border-left-color:var(--bad); }
+.gate.g-warn { border-left-color:var(--warn); }
+.gate.g-na { border-left-color:var(--line-2); opacity:.72; }
+.gateseg { gap:6px; }
+
+/* verdict panel */
+.verdictcard { min-width:0; }
+.verdictcard .result-primary .v { font-size:1.5rem; line-height:1.2; }
+.v.vd-blocked { color:var(--bad); }
+.v.vd-incomplete, .v.vd-gaps { color:var(--warn); }
+.v.vd-ready { color:var(--ok); }
+.vh { font-size:.76rem; font-weight:700; text-transform:uppercase; letter-spacing:.05em; color:var(--ink-3); margin:20px 0 8px; }
+.vh.bad { color:var(--bad); } .vh.warn { color:var(--warn); }
+
+ul.reasons { list-style:none; margin:0; padding:0; }
+ul.reasons .r { border-left:3px solid var(--line-2); padding:0 0 0 11px; margin:0 0 12px; }
+ul.reasons .r.ok { border-left-color:var(--ok); }
+ul.reasons .r.bad { border-left-color:var(--bad); }
+ul.reasons .r.warn { border-left-color:var(--warn); }
+ul.reasons .r.na { border-left-color:var(--line-2); opacity:.7; }
+.rq { font-size:.86rem; font-weight:600; color:var(--ink); line-height:1.4; }
+.rt { font-size:.83rem; color:var(--ink-2); margin-top:3px; line-height:1.5; }
+.rr { font-family:var(--mono); font-size:.71rem; color:var(--ink-3); margin-top:4px; line-height:1.5; }
+.tagw { font-family:var(--mono); font-size:.64rem; font-weight:700; text-transform:uppercase; letter-spacing:.04em; padding:2px 5px; border-radius:4px; margin-right:4px; white-space:nowrap; }
+.tagw.ok { background:color-mix(in srgb,var(--ok) 16%,var(--surface)); color:var(--ok); }
+.tagw.bad { background:color-mix(in srgb,var(--bad) 14%,var(--surface)); color:var(--bad); }
+.tagw.warn { background:color-mix(in srgb,var(--warn) 16%,var(--surface)); color:var(--warn); }
+.tagw.na { background:var(--surface-2); color:var(--ink-3); }
+
+.formbox { border:1px solid color-mix(in srgb,var(--tool) 30%,var(--line)); background:color-mix(in srgb,var(--tool) 6%,var(--surface)); border-radius:9px; padding:13px 15px; }
+.formbox .fno { font-family:var(--mono); font-size:1.15rem; font-weight:700; color:var(--tool-text); }
+.formbox .fno.unk { font-size:.78rem; font-weight:600; text-transform:uppercase; letter-spacing:.04em; color:var(--ink-3); }
+.formbox .flab { font-size:.86rem; font-weight:600; color:var(--ink); margin-top:2px; line-height:1.4; }
+
+.errs { margin:0 0 14px; padding:10px 14px; border:1px solid color-mix(in srgb,var(--bad) 40%,var(--line)); border-radius:8px; color:var(--bad); font-size:.84rem; }
+.errs ul { margin:0; padding-left:18px; }
+.verdictcard ol.steps { margin:0; }
+.verdictcard ol.steps li { font-size:.85rem; line-height:1.55; }
+
+/* The sticky verdict only makes sense where there is a second column to sit beside. */
+@media (max-width:859px){ .sticky { position:static; } }
+@media (min-width:860px){ .verdictcard { max-height:calc(100vh - 92px); overflow-y:auto; } }
+
+@media print {
+  .disclaimer-top { border-left-width:3px; }
+  .sticky { position:static; max-height:none; overflow:visible; }
+  .cols.calc { display:block; }
+  .verdictcard { page-break-before:always; }
+  .gate details, .chkset legend { display:block; }
+  details { display:block; }
+  details > summary { display:none; }
+}

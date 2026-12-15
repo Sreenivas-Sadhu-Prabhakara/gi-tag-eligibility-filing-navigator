@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'">
+  <title>GI tag eligibility &amp; filing navigator · Open MSME</title>
+  <meta name="description" content="Work out whether a craft or produce qualifies for a Geographical Indication and what to file — a guided self-check against the GI Act 1999, with the reasoning and the rule behind every verdict. Preparation aid, not legal advice.">
+  <meta name="color-scheme" content="light dark">
+  <meta property="og:title" content="GI tag eligibility &amp; filing navigator · Open MSME">
+  <meta property="og:description" content="A guided eligibility self-check for a Geographical Indication in India and the Philippines: which test passed, which failed, and the rule it came from.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/accent.css">
+  <link rel="stylesheet" href="assets/tool.css">
+  <script src="assets/theme-init.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">
+        <span class="dot"></span><b>Open MSME</b><span class="tag">GI navigator</span>
+      </a>
+      <span class="sp"></span>
+      <a class="home" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a>
+      <button class="themer" data-themer type="button">Theme</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <div class="eyebrow">Craft &amp; cluster · India &amp; Philippines</div>
+        <h1>GI tag eligibility &amp; filing navigator</h1>
+        <p class="lede">Answer the questions the statutory definition actually asks, and see which test your craft or produce passes, which it fails, and the rule behind each answer — plus the form to file, the evidence to gather, and how the artisans themselves get registered to use the name.</p>
+        <div class="who">
+          <span class="pill">Cluster societies &amp; NGO facilitators</span>
+          <span class="pill reg">GI Act 1999 · IPOPHL GI Rules 2022</span>
+          <span class="pill">Preparation aid, not legal advice</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <p class="disclaimer-top" role="note"><strong>This is a preparation aid and an eligibility self-check — it is not legal advice.</strong> It reads your own answers against the definition of a geographical indication and reports the reasoning. It is not a decision of the Geographical Indications Registry or of IPOPHL, and it does not replace advice from a practitioner. Every fee, deadline and form number you see is a field you edit yourself, marked <em>check current rules</em>, because those change.</p>
+
+      <div class="cols calc">
+        <div class="formcol">
+
+          <section class="card">
+            <h2>1 · The case</h2>
+            <div class="field">
+              <label id="jur-label">Jurisdiction</label>
+              <div class="seg" role="group" aria-labelledby="jur-label">
+                <button type="button" data-jur="IN" aria-pressed="true">India</button>
+                <button type="button" data-jur="PH" aria-pressed="false">Philippines</button>
+              </div>
+              <p class="small" id="jur-law"></p>
+            </div>
+
+            <div class="field">
+              <label for="f-name">The indication — the name proposed for registration</label>
+              <div class="inp"><input type="text" id="f-name" autocomplete="off" placeholder="e.g. Kondapalli Bommalu"></div>
+            </div>
+
+            <div class="field">
+              <label for="f-goods">The goods <span class="hint">what is actually made or grown</span></label>
+              <div class="inp"><input type="text" id="f-goods" autocomplete="off" placeholder="e.g. hand-carved and painted wooden toys"></div>
+            </div>
+
+            <div class="field">
+              <label for="f-territory">Territory, region or locality</label>
+              <div class="inp"><input type="text" id="f-territory" autocomplete="off" placeholder="e.g. Kondapalli, Krishna district, Andhra Pradesh"></div>
+            </div>
+
+            <div class="row2">
+              <div class="field">
+                <label for="f-class">Class of goods</label>
+                <select id="f-class"></select>
+              </div>
+              <div class="field">
+                <label for="f-applicant">Who would apply</label>
+                <select id="f-applicant"></select>
+              </div>
+            </div>
+            <p class="small" id="applicant-note" hidden></p>
+
+            <fieldset class="field qgroup">
+              <legend>Is this indication already registered for these goods?</legend>
+              <div class="seg" data-existing>
+                <button type="button" data-v="no" aria-pressed="true">No / don’t know</button>
+                <button type="button" data-v="yes" aria-pressed="false">Yes, already registered</button>
+              </div>
+              <p class="small">If the geographical indication is already on the register, a fresh application is the wrong filing — the producers register as <strong>authorised users</strong> instead, which is how the artisans rather than the traders get the right to use the name.</p>
+            </fieldset>
+          </section>
+
+          <section class="card" id="sec-link">
+            <h2>2 · What makes these goods different</h2>
+            <p class="small">The definition needs a given quality, <em>or</em> a reputation, <em>or</em> another characteristic — and it needs that to come from the place. Tick what you can actually evidence.</p>
+            <fieldset class="chkset">
+              <legend>The distinguishing feature</legend>
+              <div id="chars"></div>
+            </fieldset>
+            <fieldset class="chkset">
+              <legend>Factors of the place that produce it</legend>
+              <div class="factorcols">
+                <div><h3 class="fsub">Natural factors</h3><div id="factors-natural"></div></div>
+                <div><h3 class="fsub">Human factors</h3><div id="factors-human"></div></div>
+              </div>
+            </fieldset>
+          </section>
+
+          <section class="card" id="sec-gates">
+            <h2>3 · The eligibility tests</h2>
+            <p class="small">Each one is a limb of the statutory definition. Answer honestly — “not sure” keeps the case open rather than guessing a verdict.</p>
+            <div id="gates"></div>
+          </section>
+
+          <section class="card" id="sec-bars">
+            <h2>4 · Grounds that would refuse registration</h2>
+            <p class="small" id="bars-cite"></p>
+            <fieldset class="chkset">
+              <legend>Tick anything that applies</legend>
+              <div id="bars"></div>
+            </fieldset>
+          </section>
+
+          <section class="card" id="sec-evidence">
+            <h2>5 · Evidence checklist</h2>
+            <p class="small">Tick what you already hold. Items marked <span class="badge stat">statutory</span> must be in the application itself; the rest are what the office asks for in practice — <em>check current rules</em>.</p>
+            <fieldset class="chkset">
+              <legend>Documents in hand</legend>
+              <div id="evidence"></div>
+            </fieldset>
+          </section>
+
+          <section class="card" id="sec-fees">
+            <h2>6 · Fees &amp; timelines <span class="hint">your figures, not ours</span></h2>
+            <p class="small">This tool states no fee and no deadline. Look up the current figures from the office and type them in — then the estimate below is arithmetic on numbers you can defend.</p>
+            <div class="row2">
+              <div class="field">
+                <label for="f-fee-app">Application fee <span class="hint">check current rules</span></label>
+                <div class="inp has-pre"><span class="pre cursym">₹</span><input type="text" id="f-fee-app" inputmode="decimal" autocomplete="off" placeholder="look it up"></div>
+              </div>
+              <div class="field">
+                <label for="f-fee-user">Authorised-user fee, per producer <span class="hint">check current rules</span></label>
+                <div class="inp has-pre"><span class="pre cursym">₹</span><input type="text" id="f-fee-user" inputmode="decimal" autocomplete="off" placeholder="look it up"></div>
+              </div>
+            </div>
+            <div class="row2">
+              <div class="field">
+                <label for="f-producers">Producers to register as authorised users</label>
+                <div class="inp"><input type="text" id="f-producers" inputmode="numeric" autocomplete="off" placeholder="e.g. 180"></div>
+              </div>
+              <div class="field">
+                <label for="f-opposition">Opposition window after advertisement <span class="hint">check current rules</span></label>
+                <div class="inp"><input type="text" id="f-opposition" autocomplete="off" placeholder="look it up"></div>
+              </div>
+            </div>
+            <table class="breakdown" id="fee-table">
+              <tbody>
+                <tr><td>Application fee</td><td class="num" id="fee-app">—</td></tr>
+                <tr><td id="fee-users-label">Authorised users</td><td class="num" id="fee-users">—</td></tr>
+                <tr class="total"><td>Estimated filing cost</td><td class="num" id="fee-total">—</td></tr>
+              </tbody>
+            </table>
+            <p class="small" id="fee-note"></p>
+          </section>
+        </div>
+
+        <section class="card sticky verdictcard">
+          <h2>Verdict</h2>
+          <div class="result-primary">
+            <div class="k" id="v-route">—</div>
+            <div class="v" id="v-verdict">—</div>
+            <div class="sub" id="v-headline">Answer the questions on the left.</div>
+          </div>
+
+          <div class="errs" id="v-errors" hidden></div>
+
+          <div id="v-blockers" hidden>
+            <h3 class="vh bad">What blocks this</h3>
+            <ul class="reasons" id="v-blockers-list"></ul>
+          </div>
+
+          <div id="v-open" hidden>
+            <h3 class="vh warn">Still open</h3>
+            <ul class="reasons" id="v-open-list"></ul>
+          </div>
+
+          <div id="v-gaps" hidden>
+            <h3 class="vh warn">Gaps to close before filing</h3>
+            <ul class="reasons" id="v-gaps-list"></ul>
+          </div>
+
+          <h3 class="vh">The reasoning, test by test</h3>
+          <ul class="reasons" id="v-reasons"></ul>
+
+          <h3 class="vh">What to file</h3>
+          <div class="formbox" id="v-form"></div>
+
+          <h3 class="vh">Next steps</h3>
+          <ol class="steps" id="v-steps"></ol>
+
+          <p class="small" id="v-disclaimer"></p>
+
+          <div class="btnrow">
+            <button class="btn ghost" id="b-example" type="button">Load example</button>
+            <button class="btn ghost" id="b-print" type="button">Print / Save PDF</button>
+            <button class="btn ghost" id="b-reset" type="button">Reset</button>
+          </div>
+        </section>
+      </div>
+
+      <section class="prose">
+        <h2>How the check works</h2>
+        <p>A geographical indication is not a brand. It is a name that says <em>where</em> goods come from, protected because the place is what makes them what they are. In India that is spelled out in the <strong>Geographical Indications of Goods (Registration and Protection) Act, 1999</strong>, and the definition in <code>s 2(1)(e)</code> is a chain of conditions, each of which has to hold:</p>
+        <ul>
+          <li>the subject is <strong>goods</strong> — agricultural, natural or manufactured, including handicraft, industrial goods and foodstuff (<code>s 2(1)(f)</code>);</li>
+          <li>an <strong>indication</strong> — a name, a figurative representation, or both — identifies those goods as coming from a territory, region or locality (<code>s 2(1)(g)</code>);</li>
+          <li>the goods have <strong>a given quality, reputation or other characteristic</strong>;</li>
+          <li>that quality, reputation or characteristic is <strong>essentially attributable to the geographical origin</strong> — to the inherent natural and human factors of that environment;</li>
+          <li>and where the goods are <strong>manufactured</strong>, at least one of production, processing or preparation takes place in that territory.</li>
+        </ul>
+        <p>The tool walks those conditions one at a time. A “no” on any of them is reported as a <strong>failed test with the rule it came from</strong>, not as a bare refusal — because knowing <em>which</em> limb failed is what tells a cluster whether to re-scope the application, gather different evidence, or stop.</p>
+
+        <h2>Who may apply, and who may use</h2>
+        <p>Two different things, and conflating them is how geographical indications end up held by traders rather than artisans. Under <code>s 11(1)</code> an application may be made by an <strong>association of persons or producers, or an organisation or authority established by or under law, representing the interest of the producers</strong> — not by a single firm or exporter. Registration of the indication then sits with that body. The individual artisan gets the right to use the name only by being registered as an <strong>authorised user</strong> under <code>s 17</code>, which is why the tool always shows that path and estimates its cost across the whole producer list.</p>
+        <p>If the indication is already registered, a fresh application is simply the wrong filing. Answer “yes, already registered” in step 1 and the tool reroutes to the authorised-user path.</p>
+
+        <h2>Grounds of refusal</h2>
+        <p>Passing the definition is necessary, not sufficient. <code>s 9</code> lists geographical indications the Registrar shall not register — among them those likely to deceive or cause confusion, those contrary to law, those containing scandalous or obscene matter or matter likely to hurt religious susceptibilities, those otherwise disentitled to protection in a court, those that have become <strong>generic names</strong> or have ceased to be protected or fallen into disuse in their country of origin, and those that are literally true about the place yet falsely suggest the goods come from somewhere else. Ticking any of them blocks the case in the tool, with the clause shown.</p>
+
+        <h2>The Philippines</h2>
+        <p>The <strong>Intellectual Property Code of the Philippines (Republic Act No. 8293)</strong> recognises geographical indications as an intellectual property right in <code>s 4.1</code>, and IPOPHL issued <strong>Rules and Regulations on Geographical Indications in 2022</strong>. The structure of the test is the same — a sign identifying goods from a defined area whose quality, reputation or characteristic is essentially attributable to that area, applied for by a body representing the producers — so the questions carry across. What this tool deliberately does <em>not</em> do is assert the circular number, the form name, the fees or the windows for the Philippine route: those are shown as fields for you to fill from IPOPHL’s own current issuance.</p>
+
+        <details class="assumptions">
+          <summary>What is asserted, and what is left to you</summary>
+          <p><strong>Asserted</strong> (because they are on the face of the statute): the definition in <code>s 2(1)(e)</code>, “goods” in <code>s 2(1)(f)</code>, “indication” in <code>s 2(1)(g)</code>, the grounds of refusal in <code>s 9</code>, who may apply in <code>s 11(1)</code>, the five contents of an application in <code>s 11(2)</code>, authorised users in <code>s 17</code>, and the ten-year term renewable for further ten-year periods in <code>s 18</code>. Indian forms are named as <code>GI-1</code> for an application and <code>GI-3</code> for an authorised user, as used by the Geographical Indications Registry.</p>
+          <p><strong>Left to you, marked “check current rules”</strong>: every fee, the number of copies, the opposition period, the Philippine circular number and form names, and the inspection-structure requirement. Fees and procedural periods are amended from time to time and a stale number printed with confidence is worse than a blank field.</p>
+          <p><strong>Appeals</strong> are not modelled. The Intellectual Property Appellate Board that the Act originally provided for was abolished and its work moved to the High Courts; check the current position before relying on any appeal route.</p>
+          <p>Nothing leaves your browser. The case you type is kept in this browser’s local storage so you can come back to it, and nowhere else — there is no account, no server and no network call.</p>
+        </details>
+
+        <div class="note">An eligibility self-check and filing preparation aid. It tells you which statutory test your case meets and what an application has to contain; it cannot tell you whether a registration will be granted. Confirm every fee, period and form with the Geographical Indications Registry or IPOPHL, and take advice before filing.</div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <span>Open MSME · open-source tool for MSMEs in India &amp; the Philippines · MIT</span>
+      <span><a href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a></span>
+    </div>
+  </footer>
+
+  <script src="assets/ui.js"></script>
+  <script src="assets/gi.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>
