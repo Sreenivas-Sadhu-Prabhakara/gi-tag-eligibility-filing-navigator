@@ -53,6 +53,7 @@ labelled **check current rules**.
 | GI Act 1999, s 2(1)(e) | Definition of a geographical indication: goods with a given quality, reputation or other characteristic essentially attributable to their geographical origin; for manufactured goods, one of production, processing or preparation in that territory | Gates 3, 4 and 5 |
 | GI Act 1999, s 2(1)(f) | "Goods" — agricultural, natural or manufactured goods, goods of handicraft or of industry, including foodstuff | Gate 1: a service is not registrable |
 | GI Act 1999, s 2(1)(g) | "Indication" — any name, geographical or figurative representation, or a combination, conveying or suggesting geographical origin | Gate 2 |
+| GI Act 1999, s 2(1)(k) | "Producer": one who produces agricultural goods (including one who processes or packages them), exploits natural goods, or makes or manufactures handicraft or industrial goods, and includes any person who trades or deals in that production, exploitation, making or manufacturing ([bare act copy](https://www.advocatekhoj.com/library/bareacts/geographicalindicationsofgoods/2.php), [gazette transcription](https://en.wikisource.org/wiki/Geographical_Indications_of_Goods_(Registration_and_Protection)_Act,_1999); read 29 Dec 2026) | Gate 7 help and its blocked text: a trader of the registered goods is not turned away from the authorised-user route |
 | GI Act 1999, s 9 | Geographical indications the Registrar shall not register — clauses (a) to (g), including generic names | Step 4: each bar blocks on its own, with its clause shown |
 | GI Act 1999, s 11(1) | Who may apply: an association of persons or producers, or an organisation or authority established by or under law, representing the interest of the producers | Gate 6, new registration only: an individual trader cannot hold a GI |
 | GI Act 1999, s 11(2)(a)–(e) | What an application must contain: statement of case, class of goods, geographical map, particulars of the indication's appearance, particulars of the producers | The five statutory items on the evidence checklist |
@@ -62,7 +63,8 @@ labelled **check current rules**.
 | RA 8293, s 4.1 (Philippines) | The Intellectual Property Code recognises geographical indications as an intellectual property right | The Philippine route |
 | IPOPHL Rules and Regulations on Geographical Indications (2022) | The Philippine GI rules | Named as the governing issuance; its circular number, forms, fees and periods are **not** asserted — they are fields for you to fill |
 
-Forms: **GI-1** for an application for registration and **GI-3A** for an authorised user ("Registration
+Forms: **GI-1A** for an application for registration of goods in one class (GI-1B, GI-1C and GI-1D for a
+convention country or several classes) and **GI-3A** for an authorised user ("Registration
 of an authorized user of a registered G.I." in the [IP India forms list](https://ipindia.gov.in/geographical-indications-before-you-apply-forms),
 published 2 May 2026, checked 29 Dec 2026). Confirm the current form number, the number of copies and
 the fee before filing. No Philippine form name or number is asserted at all.

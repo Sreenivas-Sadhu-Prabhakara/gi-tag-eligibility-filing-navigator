@@ -204,10 +204,11 @@ test("an already-registered indication routes to authorised-user registration, n
   assert.match(tr.blockers[0].rule, /s 17\(1\)/);
 });
 
-test("a fresh filing routes to GI-1 under s 11(1)", () => {
+test("a fresh filing routes to GI-1A (one class; B to D named) under s 11(1)", () => {
   const res = GI.assess(base());
   assert.equal(res.route, "NEW");
-  assert.equal(res.form.name, "GI-1");
+  assert.equal(res.form.name, "GI-1A");   // no plain "GI-1" on the IP India forms list (2 May 2026)
+  assert.match(res.form.note, /GI-1B.*GI-1C.*GI-1D/);
   assert.match(res.form.cite, /s 11\(1\)/);
   assert.match(res.form.note, /check current rules/i);
 });
@@ -315,4 +316,20 @@ test("the producer-body test still applies to a NEW registration, and the Philip
   assert.ok(!pr.decisive.some((r) => r.id === "producer"));
   assert.equal(GI.evidenceFor("PH", "AUTHORISED_USER"), GI.EVIDENCE.PH);
   assert.equal(GI.evidenceFor("IN", "NEW"), GI.EVIDENCE.IN);
+});
+
+test("a trader of the registered goods is not told it cannot apply: 'producer' in s 2(1)(k) includes one who trades or deals in their production", () => {
+  const s = base();
+  s.existing = "yes";
+  s.applicant = "firm";
+  s.gates.producer = "no";
+  const res = GI.assess(s);
+  assert.equal(res.verdict, "BLOCKED");
+  const gate = GI.GATES.find((g) => g.id === "producer");
+  assert.match(gate.help, /s 2\(1\)\(k\)/);
+  assert.match(gate.help, /trades or deals/);
+  assert.match(res.blockers[0].rule, /s 2\(1\)\(k\)/);
+  const said = res.blockers[0].text + " " + res.nextSteps.join(" ");
+  assert.match(said, /trades or deals/);
+  assert.ok(!/work with a producer who can apply|does not produce them cannot/i.test(said), "a trader is not turned away");
 });

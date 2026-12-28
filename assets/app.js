@@ -143,7 +143,7 @@
     var auIn = state.jurisdiction === "IN" && state.existing === "yes";
     show("applicant-note", !!(ap && (ap.caveat || !ap.qualifies)));
     if (auIn && ap && !ap.qualifies) {
-      el("applicant-note").textContent = "The indication is already registered, so no producer body is needed: under s 17 an individual producer of the goods may apply to be an authorised user. A trader who does not produce the goods may not.";
+      el("applicant-note").textContent = "The indication is already registered, so no producer body is needed: under s 17 an individual producer of the goods may apply to be an authorised user. “Producer” in s 2(1)(k) includes a person who trades or deals in the goods' production or making.";
     } else if (ap && ap.caveat) {
       el("applicant-note").textContent = "A facilitator may do the work, but the application is made by, and the registration held for, the body representing the producers — not the NGO.";
     } else if (ap && !ap.qualifies) {

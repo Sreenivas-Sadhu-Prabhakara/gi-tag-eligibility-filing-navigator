@@ -29,7 +29,7 @@
       actShort: "GI Act 1999",
       rules: "Geographical Indications of Goods (Registration and Protection) Rules, 2002",
       office: "Geographical Indications Registry (Office of the Controller General of Patents, Designs and Trade Marks)",
-      newForm: "GI-1", userForm: "GI-3A", formsAsserted: true,
+      newForm: "GI-1A", userForm: "GI-3A", formsAsserted: true,
       /* Authorised-user filing. Rule 56(1) as substituted by the GI (Amendment) Rules, 2020;
          form title from the IP India forms list published 2 May 2026:
          https://ipindia.gov.in/geographical-indications-before-you-apply-forms (checked 29 Dec 2026).
@@ -178,13 +178,13 @@
     {
       id: "producer", needs: "yes",
       q: "Is the applicant a producer of the goods covered by the registered geographical indication?",
-      help: "An individual weaver, artisan or grower may apply on their own; no society or association is needed. What “producer” covers for each class of goods is defined in s 2 of the Act — read it for yours. The statement of case has to show how the applicant is that producer.",
+      help: "An individual weaver, artisan or grower may apply on their own; no society or association is needed. Under s 2(1)(k) a producer is a person who produces agricultural goods (including one who processes or packages them), exploits natural goods, or makes or manufactures handicraft or industrial goods, and it includes any person who trades or deals in that production, exploitation, making or manufacturing. The statement of case has to show how the applicant is that producer.",
       cite: {
         PH: "",
-        IN: "GI Act 1999, s 17(1) — any person claiming to be the producer of the goods in respect of which a geographical indication has been registered may apply in writing to the Registrar to be registered as an authorised user"
+        IN: "GI Act 1999, s 17(1) — any person claiming to be the producer of the goods in respect of which a geographical indication has been registered may apply in writing to the Registrar to be registered as an authorised user; “producer” as defined in s 2(1)(k)"
       },
       pass: "The applicant claims to be a producer of the registered goods, which is who s 17 lets apply as an authorised user.",
-      fail: "Only a person claiming to be a producer of the registered goods can apply to be its authorised user. Someone who does not produce them cannot.",
+      fail: "Only a person claiming to be a producer of the registered goods, as s 2(1)(k) defines it, can apply to be its authorised user. That definition includes a person who trades or deals in the goods' production or making, so a trader of the goods is not shut out by it.",
       routes: { IN: ["AUTHORISED_USER"], PH: [] },
       naRoute: "This question is for the authorised-user route in India."
     }
@@ -512,7 +512,7 @@
       : { name: J.newForm, known: true,
           label: "Application for registration of a geographical indication",
           cite: "GI Act 1999, s 11(1) — application by an association of persons or producers, or an organisation or authority representing the producers' interest",
-          note: "Confirm the current form number, the number of copies and the fee with the " + J.office + " (check current rules)." };
+          note: "GI-1A is for goods in one class. Use GI-1B from a convention country, GI-1C for goods in several classes, or GI-1D for several classes from a convention country (IP India forms list, published 2 May 2026). Confirm the number of copies and the fee with the " + J.office + " (check current rules)." };
   }
 
   function nextSteps(jur, route, verdict, blockers, open, missing) {
@@ -521,7 +521,7 @@
     if (verdict === "BLOCKED") {
       steps.push("Fix or re-scope what is blocking this before spending anything on a filing — each blocker above names the test and the rule it comes from.");
       if (route === "AUTHORISED_USER" && blockers.some(function (b) { return b.id === "producer"; })) {
-        steps.push("Only a producer of the registered goods can be its authorised user. If you trade in the goods without producing them, work with a producer who can apply.");
+        steps.push("Only a producer of the registered goods, as defined in s 2(1)(k), can be its authorised user. That includes a person who trades or deals in their production, making or manufacture: if that describes the applicant, answer yes. A person with no part in producing, processing, packaging or trading the goods cannot apply.");
       }
       if (blockers.some(function (b) { return b.id === "applicant"; })) {
         steps.push("Form or join a producer body. A geographical indication is a collective right: it is held for the producers, and an individual trader cannot hold it.");
