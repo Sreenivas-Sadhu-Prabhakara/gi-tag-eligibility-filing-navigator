@@ -29,7 +29,12 @@
       actShort: "GI Act 1999",
       rules: "Geographical Indications of Goods (Registration and Protection) Rules, 2002",
       office: "Geographical Indications Registry (Office of the Controller General of Patents, Designs and Trade Marks)",
-      newForm: "GI-1", userForm: "GI-3", formsAsserted: true,
+      newForm: "GI-1", userForm: "GI-3A", formsAsserted: true,
+      /* Authorised-user filing. Rule 56(1) as substituted by the GI (Amendment) Rules, 2020;
+         form title from the IP India forms list published 2 May 2026:
+         https://ipindia.gov.in/geographical-indications-before-you-apply-forms (checked 29 Dec 2026).
+         https://www.legitquest.com/act/geographical-indications-of-goods-registration-and-protection-amendment-rules-2020/9525 */
+      userRule: "Geographical Indications of Goods (Registration and Protection) Rules, 2002, rule 56(1) as substituted by the Amendment Rules, 2020",
       termCite: "GI Act 1999, s 18 — registration is for ten years and may be renewed for further periods of ten years",
       barsCite: "GI Act 1999, s 9"
     },
@@ -165,7 +170,23 @@
         PH: "IPOPHL Rules and Regulations on Geographical Indications (2022) — the applicant must represent the producers in the defined area; check the current rules for who may apply"
       },
       pass: "The applicant is a body representing the producers, which is who the law lets apply.",
-      fail: "A single firm, trader, exporter or individual cannot hold a geographical indication. Form or join a producer society or association first — this is exactly how geographical indications end up with traders rather than artisans."
+      fail: "A single firm, trader, exporter or individual cannot hold a geographical indication. Form or join a producer society or association first — this is exactly how geographical indications end up with traders rather than artisans.",
+      /* s 11(1) governs a NEW registration only; s 17 governs authorised users. */
+      routes: { IN: ["NEW"] },
+      naRoute: "Not asked on this route. The producer-body test in s 11(1) is for registering a new indication. For one already registered, s 17 lets any person claiming to be a producer of the goods apply to be an authorised user — an individual weaver, artisan or grower included."
+    },
+    {
+      id: "producer", needs: "yes",
+      q: "Is the applicant a producer of the goods covered by the registered geographical indication?",
+      help: "An individual weaver, artisan or grower may apply on their own; no society or association is needed. What “producer” covers for each class of goods is defined in s 2 of the Act — read it for yours. The statement of case has to show how the applicant is that producer.",
+      cite: {
+        PH: "",
+        IN: "GI Act 1999, s 17(1) — any person claiming to be the producer of the goods in respect of which a geographical indication has been registered may apply in writing to the Registrar to be registered as an authorised user"
+      },
+      pass: "The applicant claims to be a producer of the registered goods, which is who s 17 lets apply as an authorised user.",
+      fail: "Only a person claiming to be a producer of the registered goods can apply to be its authorised user. Someone who does not produce them cannot.",
+      routes: { IN: ["AUTHORISED_USER"], PH: [] },
+      naRoute: "This question is for the authorised-user route in India."
     }
   ];
 
@@ -181,6 +202,14 @@
       { id: "inspection", label: "Inspection structure / quality-control mechanism showing how conformity with the specification will be checked", cite: "Registry practice — check current rules", statutory: false },
       { id: "history", label: "Documentary proof of the reputation and history — gazetteers, trade records, surveys, publications, affidavits of senior producers", cite: "Registry practice — check current rules", statutory: false },
       { id: "specification", label: "Product specification: raw material, method, measurable parameters, what a conforming good must be", cite: "Registry practice — check current rules", statutory: false }
+    ],
+    /* India, authorised-user route: what rule 56(1) (as substituted in 2020) and the
+       declaration on Form GI-3A ask for. Distinct ids, so ticks on one route never count
+       on the other. */
+    IN_AU: [
+      { id: "au-statement", label: "Statement of case showing how the applicant is a producer of the goods covered by the registered geographical indication", cite: "GI Rules 2002, rule 56(1) as substituted in 2020; GI Act 1999, s 17(1)", statutory: true },
+      { id: "au-service", label: "Proof that a copy of the application was served on (forwarded to) the registered proprietor — the form's declaration encloses this evidence of service", cite: "GI Rules 2002, rule 56(1) as substituted in 2020; declaration on Form GI-3A", statutory: true },
+      { id: "au-area", label: "Records showing you produce inside the registered area and to the registered specification", cite: "Registry practice — check current rules", statutory: false }
     ],
     PH: [
       { id: "name", label: "The geographical indication itself and the goods it applies to", cite: "IPOPHL GI Rules (2022) — check current rules", statutory: false },
@@ -268,7 +297,19 @@
     return a ? !!a.qualifies : null;
   }
 
+  function routeOf(state) {
+    return state && state.existing === "yes" ? "AUTHORISED_USER" : "NEW";
+  }
+
+  /* A gate tied to a route in a jurisdiction is skipped on the other route. */
+  function gateOnRoute(gate, state) {
+    var jur = state && JURISDICTIONS[state.jurisdiction] ? state.jurisdiction : "IN";
+    var allowed = gate.routes && gate.routes[jur];
+    return !allowed || allowed.indexOf(routeOf(state)) >= 0;
+  }
+
   function gateApplies(gate, state) {
+    if (!gateOnRoute(gate, state)) return false;
     if (!gate.onlyIfManufactured) return true;
     if (!state || !CLASSES[state.klass]) return true;   // class not chosen yet: still ask
     return isManufactured(state.klass);
@@ -276,7 +317,7 @@
 
   function citeFor(gate, jur) {
     var c = gate.cite || {};
-    return c[jur] || c.IN || "";
+    return Object.prototype.hasOwnProperty.call(c, jur) ? c[jur] : (c.IN || "");
   }
 
   /* The link test needs factors to stand on: s 11(2)(a) speaks of the geographical
@@ -309,7 +350,8 @@
     var r = { id: gate.id, question: gate.q, rule: citeFor(gate, jur), answer: a || "" };
     if (!applies) {
       r.outcome = "na";
-      r.text = gate.na || "This test does not apply to these goods.";
+      r.offRoute = !gateOnRoute(gate, state);
+      r.text = (r.offRoute ? gate.naRoute : gate.na) || "This test does not apply to these goods.";
       return r;
     }
     if (a === gate.needs) { r.outcome = "pass"; r.text = gate.pass; return r; }
@@ -346,16 +388,17 @@
     var s = state || {};
     var jur = JURISDICTIONS[s.jurisdiction] ? s.jurisdiction : "IN";
     var J = JURISDICTIONS[jur];
-    var route = s.existing === "yes" ? "AUTHORISED_USER" : "NEW";
+    var route = routeOf(s);
 
     var reasons = GATES.map(function (g) { return gateReason(g, s, jur); });
     var bars = barsHit(s.bars, jur);
 
     /* On the authorised-user route the registration has already settled the definitional
        gates; what remains is that the applicant is a producer of those goods in the area. */
-    var decisive = route === "AUTHORISED_USER"
-      ? reasons.filter(function (r) { return r.id === "goods" || r.id === "applicant"; })
-      : reasons;
+    var decisive = (route === "AUTHORISED_USER"
+      ? reasons.filter(function (r) { return r.id === "goods" || r.id === "applicant" || r.id === "producer"; })
+      : reasons
+    ).filter(function (r) { return !(r.id === "producer" && r.offRoute); });
 
     var blockers = decisive.filter(function (r) { return r.outcome === "fail"; }).map(function (r) {
       var g = GATES.filter(function (x) { return x.id === r.id; })[0];
@@ -389,7 +432,7 @@
       }
     }
 
-    var items = EVIDENCE[jur] || EVIDENCE.IN;
+    var items = evidenceFor(jur, route);
     var done = Array.isArray(s.evidence) ? s.evidence : [];
     var checklist = items.map(function (it) {
       return { id: it.id, label: it.label, cite: it.cite, statutory: it.statutory,
@@ -444,6 +487,11 @@
     };
   }
 
+  function evidenceFor(jur, route) {
+    if (jur === "IN" && route === "AUTHORISED_USER") return EVIDENCE.IN_AU;
+    return EVIDENCE[jur] || EVIDENCE.IN;
+  }
+
   function formFor(jur, route) {
     var J = JURISDICTIONS[jur];
     if (!J.formsAsserted) {
@@ -459,7 +507,8 @@
       ? { name: J.userForm, known: true,
           label: "Application to register as an authorised user of a registered geographical indication",
           cite: "GI Act 1999, s 17 — a person claiming to be the producer of goods for which a geographical indication is registered may apply to be registered as an authorised user",
-          note: "Filed jointly with, or with the authorisation of, the registered proprietor of the geographical indication. Confirm the current form number and fee with the " + J.office + " (check current rules)." }
+          rule: J.userRule,
+          note: "The producer files alone, with a statement of case showing how they are the producer. A copy of the application is forwarded to the registered proprietor, and proof of that service goes with the application. No joint filing or consent letter is required. The proprietor may still oppose once the application is advertised, so contacting them first is sensible but optional. Confirm the current fee with the " + J.office + " (check current rules)." }
       : { name: J.newForm, known: true,
           label: "Application for registration of a geographical indication",
           cite: "GI Act 1999, s 11(1) — application by an association of persons or producers, or an organisation or authority representing the producers' interest",
@@ -471,6 +520,9 @@
     var steps = [];
     if (verdict === "BLOCKED") {
       steps.push("Fix or re-scope what is blocking this before spending anything on a filing — each blocker above names the test and the rule it comes from.");
+      if (route === "AUTHORISED_USER" && blockers.some(function (b) { return b.id === "producer"; })) {
+        steps.push("Only a producer of the registered goods can be its authorised user. If you trade in the goods without producing them, work with a producer who can apply.");
+      }
       if (blockers.some(function (b) { return b.id === "applicant"; })) {
         steps.push("Form or join a producer body. A geographical indication is a collective right: it is held for the producers, and an individual trader cannot hold it.");
       }
@@ -484,7 +536,7 @@
       steps.push("Confirm the registration: check the entry for this geographical indication in the register kept by the " + J.office + " — the goods it covers and the area it defines.");
       steps.push("Check that your producers fall inside the registered area and that what they make conforms to the registered specification.");
       steps.push(J.formsAsserted
-        ? "Prepare the authorised-user application (" + J.userForm + ") with the registered proprietor — the body that holds the geographical indication."
+        ? "Apply in " + J.userForm + " yourself, with a statement of case showing how you are a producer of the goods. Send a copy to the registered proprietor (the body that holds the geographical indication) and keep proof of that service: it goes with the application."
         : "Prepare the producer / authorised-user application with the body that holds the geographical indication (check current rules for the form).");
       if (missing.length) steps.push("Collect the " + missing.length + " outstanding item(s) listed in the checklist.");
       steps.push("Keep the producer list and the conformity records current — authorised-user registration is how the artisans, not the traders, hold the right to use the indication.");
@@ -510,7 +562,7 @@
     EXAMPLE: EXAMPLE, MAX_MINOR: MAX_MINOR, MAX_USERS: MAX_USERS,
     clone: clone, parseMoney: parseMoney, parseCount: parseCount, formatMinor: formatMinor,
     feeTotal: feeTotal, isManufactured: isManufactured, applicantQualifies: applicantQualifies,
-    gateApplies: gateApplies, citeFor: citeFor, factorSplit: factorSplit, barsHit: barsHit,
+    gateApplies: gateApplies, gateOnRoute: gateOnRoute, evidenceFor: evidenceFor, citeFor: citeFor, factorSplit: factorSplit, barsHit: barsHit,
     gateReason: gateReason, validate: validate, formFor: formFor, nextSteps: nextSteps,
     assess: assess
   };

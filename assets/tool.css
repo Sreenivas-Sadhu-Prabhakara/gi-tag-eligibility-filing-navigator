@@ -67,7 +67,7 @@ ul.reasons .r.na { border-left-color:var(--line-2); opacity:.7; }
 .tagw { font-family:var(--mono); font-size:.64rem; font-weight:700; text-transform:uppercase; letter-spacing:.04em; padding:2px 5px; border-radius:4px; margin-right:4px; white-space:nowrap; }
 .tagw.ok { background:color-mix(in srgb,var(--ok) 16%,var(--surface)); color:var(--ok); }
 .tagw.bad { background:color-mix(in srgb,var(--bad) 14%,var(--surface)); color:var(--bad); }
-.tagw.warn { background:color-mix(in srgb,var(--warn) 16%,var(--surface)); color:var(--warn); }
+.tagw.warn { background:color-mix(in srgb,var(--warn) 16%,var(--surface)); color:color-mix(in srgb,var(--warn) 70%,var(--ink)); }
 .tagw.na { background:var(--surface-2); color:var(--ink-3); }
 
 .formbox { border:1px solid color-mix(in srgb,var(--tool) 30%,var(--line)); background:color-mix(in srgb,var(--tool) 6%,var(--surface)); border-radius:9px; padding:13px 15px; }

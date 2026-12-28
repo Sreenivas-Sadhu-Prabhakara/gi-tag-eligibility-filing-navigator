@@ -62,7 +62,7 @@
 
   /* The evidence list differs by jurisdiction, so it is rebuilt when the jurisdiction changes. */
   function buildEvidence() {
-    var items = G.EVIDENCE[state.jurisdiction] || G.EVIDENCE.IN;
+    var items = G.evidenceFor(state.jurisdiction, state.existing === "yes" ? "AUTHORISED_USER" : "NEW");
     el("evidence").innerHTML = items.map(function (it) {
       return '<label class="chk ev"><input type="checkbox" data-set="evidence" value="' + esc(it.id) +
         '"><span>' + esc(it.label) +
@@ -140,8 +140,11 @@
       : "Comparable grounds of refusal apply under the " + J.rules + " — check the current rules for the exact grounds and their wording.";
 
     var ap = G.APPLICANTS[state.applicant];
+    var auIn = state.jurisdiction === "IN" && state.existing === "yes";
     show("applicant-note", !!(ap && (ap.caveat || !ap.qualifies)));
-    if (ap && ap.caveat) {
+    if (auIn && ap && !ap.qualifies) {
+      el("applicant-note").textContent = "The indication is already registered, so no producer body is needed: under s 17 an individual producer of the goods may apply to be an authorised user. A trader who does not produce the goods may not.";
+    } else if (ap && ap.caveat) {
       el("applicant-note").textContent = "A facilitator may do the work, but the application is made by, and the registration held for, the body representing the producers — not the NGO.";
     } else if (ap && !ap.qualifies) {
       el("applicant-note").textContent = "This cannot be the applicant. A geographical indication is held by a body representing the producers.";
@@ -180,6 +183,7 @@
       (res.form.known ? '<div class="fno">' + esc(res.form.name) + "</div>" : '<div class="fno unk">form not asserted</div>') +
       '<div class="flab">' + esc(res.form.label) + "</div>" +
       (res.form.cite ? '<div class="rr">' + esc(res.form.cite) + "</div>" : "") +
+      (res.form.rule ? '<div class="rr">' + esc(res.form.rule) + "</div>" : "") +
       '<div class="rt">' + esc(res.form.note) + "</div>";
 
     el("v-steps").innerHTML = res.nextSteps.map(function (s) { return "<li>" + esc(s) + "</li>"; }).join("");
@@ -208,6 +212,7 @@
       var fs = document.querySelector('[data-gate="' + r.id + '"]');
       if (!fs) return;
       fs.className = "gate g-" + OUTCOME_KIND[r.outcome];
+      fs.hidden = r.id === "producer" && !!r.offRoute;
       var rule = fs.querySelector("[data-rule]");
       if (rule) rule.textContent = r.outcome === "na" ? r.text : r.rule;
       var seg = fs.querySelector(".gateseg");
@@ -268,6 +273,7 @@
       if (b.parentNode && b.parentNode.hasAttribute("data-existing")) {
         state.existing = b.getAttribute("data-v");
         pressed(b.parentNode.querySelectorAll("button"), "data-v", state.existing);
+        buildEvidence();
         render();
         return;
       }

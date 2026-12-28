@@ -71,7 +71,9 @@ test("the manufactured-goods activity test applies only to manufactured goods", 
 
 test("every gate failure names the test and the rule it came from, never a bare no", () => {
   for (const g of GI.GATES) {
-    const res = GI.assess(withGate(g.id, "no"));
+    const s = withGate(g.id, "no");
+    if (!GI.gateOnRoute(g, s)) s.existing = "yes";   // the producer gate is asked on the authorised-user route
+    const res = GI.assess(s);
     const b = res.blockers.find((x) => x.id === g.id);
     assert.ok(b, g.id + " should block when answered no");
     assert.equal(res.verdict, "BLOCKED");
@@ -129,7 +131,7 @@ test("a generic name is refused even when every definitional gate passes", () =>
   s.bars = ["generic"];
   const res = GI.assess(s);
   assert.equal(res.verdict, "BLOCKED");
-  assert.ok(res.reasons.every((r) => r.outcome === "pass"));  // the gates themselves all passed
+  assert.ok(res.decisive.every((r) => r.outcome === "pass"));  // the gates themselves all passed
   assert.match(res.blockers[0].rule, /s 9\(f\)/);
 });
 
@@ -173,11 +175,16 @@ test("an already-registered indication routes to authorised-user registration, n
   s.existing = "yes";
   const res = GI.assess(s);
   assert.equal(res.route, "AUTHORISED_USER");
-  assert.equal(res.form.name, "GI-3");
+  assert.equal(res.form.name, "GI-3A");
   assert.match(res.form.cite, /s 17/);
-  assert.ok(res.nextSteps.some((t) => /registered proprietor/i.test(t)));
+  assert.match(res.form.rule, /rule 56\(1\).*2020/);
+  assert.equal(res.verdict, "INCOMPLETE", "the producer question is new on this route");
+  s.gates.producer = "yes";
+  s.evidence = GI.EVIDENCE.IN_AU.map((e) => e.id);
   // the definitional gates were settled by the registration: a blank link gate is not fatal
-  assert.equal(res.verdict, "READY");         // the example holds every checklist item
+  const ready = GI.assess(s);
+  assert.equal(ready.verdict, "READY");
+  assert.ok(ready.nextSteps.some((t) => /copy to the registered proprietor/i.test(t)));
   const blank = GI.clone(s);
   blank.gates.link = "";
   blank.gates.character = "";
@@ -188,10 +195,13 @@ test("an already-registered indication routes to authorised-user registration, n
   // every outstanding checklist item is shown as a gap, practice items included
   assert.equal(r2.gaps.length, r2.missing.length);
   assert.ok(r2.gaps.every((g) => /^evidence:/.test(g.id)));
-  // but not being a producer body still blocks the authorised-user route
+  // not being a producer blocks the authorised-user route (s 17)
   const trader = GI.clone(s);
-  trader.gates.applicant = "no";
-  assert.equal(GI.assess(trader).verdict, "BLOCKED");
+  trader.gates.producer = "no";
+  const tr = GI.assess(trader);
+  assert.equal(tr.verdict, "BLOCKED");
+  assert.ok(hasBlocker(tr, "producer"));
+  assert.match(tr.blockers[0].rule, /s 17\(1\)/);
 });
 
 test("a fresh filing routes to GI-1 under s 11(1)", () => {
@@ -229,7 +239,8 @@ test("the example is complete and lands on READY with reasoning for every gate",
   assert.equal(res.blockers.length, 0);
   assert.equal(res.gaps.length, 0);
   assert.equal(res.reasons.length, GI.GATES.length);
-  assert.ok(res.reasons.every((r) => r.outcome === "pass"));
+  assert.ok(res.decisive.every((r) => r.outcome === "pass"));
+  assert.ok(!res.decisive.some((r) => r.id === "producer"), "the authorised-user question is not shown on a new filing");
   assert.ok(res.reasons.every((r) => r.rule && r.text));
   assert.ok(res.headline.length > 10);
   assert.match(res.disclaimer, /not legal advice/i);
@@ -267,4 +278,41 @@ test("the India rule set cites only the Act, with no invented form or fee number
   // no rupee or peso amount is stated anywhere by the tool itself
   assert.ok(!/₹\s?\d/.test(text.replace(/—2/g, "")) || res.fees.known === false);
   assert.equal(GI.assess(base()).fees.total, null);  // fees come from the user, not from here
+});
+
+test("an individual producer may apply as an authorised user of a registered GI on their own (s 17, rule 56 as substituted in 2020)", () => {
+  const s = base();
+  s.existing = "yes";
+  s.applicant = "firm";                 // "a single firm, trader, exporter or individual"
+  s.gates.applicant = "no";             // saved from the old wording: must no longer block
+  s.gates.producer = "yes";
+  s.evidence = GI.EVIDENCE.IN_AU.map((e) => e.id);
+  const res = GI.assess(s);
+  assert.equal(res.verdict, "READY");
+  assert.equal(res.blockers.length, 0);
+  const ap = res.decisive.find((r) => r.id === "applicant");
+  assert.equal(ap.outcome, "na");
+  assert.match(ap.text, /s 17/);
+  assert.ok(!res.nextSteps.some((t) => /form or join a producer body/i.test(t)));
+  // the producer files alone: no joint filing, no consent letter, but proof of service
+  const all = res.form.note + res.nextSteps.join(" ");
+  assert.ok(!/jointly|with the authorisation of|consent letter is required/i.test(all.replace(/No joint filing or consent letter is required/, "")));
+  assert.match(res.form.note, /proof of that service/i);
+  assert.ok(res.checklist.some((c) => c.id === "au-service" && c.statutory));
+  // the new-registration s 11(2) items are not asked of an authorised user
+  assert.ok(!res.checklist.some((c) => /s 11\(2\)/.test(c.cite)));
+});
+
+test("the producer-body test still applies to a NEW registration, and the Philippine route is unchanged", () => {
+  const fresh = withGate("applicant", "no");
+  assert.equal(GI.assess(fresh).verdict, "BLOCKED");
+  const ph = base();
+  ph.jurisdiction = "PH";
+  ph.existing = "yes";
+  ph.gates.applicant = "no";
+  const pr = GI.assess(ph);
+  assert.ok(hasBlocker(pr, "applicant"), "PH rule not checked here, so the old gate stays");
+  assert.ok(!pr.decisive.some((r) => r.id === "producer"));
+  assert.equal(GI.evidenceFor("PH", "AUTHORISED_USER"), GI.EVIDENCE.PH);
+  assert.equal(GI.evidenceFor("IN", "NEW"), GI.EVIDENCE.IN);
 });

@@ -19,11 +19,12 @@ Philippines**.
 1. **The case** — jurisdiction (India or the Philippines), the proposed indication, the goods, the
    territory, the class of goods, who would apply, and whether the indication is **already
    registered**. If it is, a fresh application is the wrong filing and the tool reroutes to the
-   authorised-user path.
+   authorised-user path, where (in India) an individual producer may apply alone.
 2. **What makes the goods different** — which of quality, reputation or other characteristic is
    claimed, and which natural factors (soil, climate, water, local raw material) and human factors
    (traditional skill, inherited method) of the place produce it.
-3. **The eligibility tests** — six gates, each a limb of the definition, answered *yes / no / not
+3. **The eligibility tests** — six gates for a new registration, each a limb of the definition
+   (on the India authorised-user route: goods, and whether the applicant is a producer), answered *yes / no / not
    sure*. "Not sure" holds the case open instead of guessing a verdict.
 4. **Grounds of refusal** — the statutory bars. Any one of them blocks registration on its own,
    and the tool shows which clause.
@@ -53,15 +54,17 @@ labelled **check current rules**.
 | GI Act 1999, s 2(1)(f) | "Goods" — agricultural, natural or manufactured goods, goods of handicraft or of industry, including foodstuff | Gate 1: a service is not registrable |
 | GI Act 1999, s 2(1)(g) | "Indication" — any name, geographical or figurative representation, or a combination, conveying or suggesting geographical origin | Gate 2 |
 | GI Act 1999, s 9 | Geographical indications the Registrar shall not register — clauses (a) to (g), including generic names | Step 4: each bar blocks on its own, with its clause shown |
-| GI Act 1999, s 11(1) | Who may apply: an association of persons or producers, or an organisation or authority established by or under law, representing the interest of the producers | Gate 6: an individual trader cannot hold a GI |
+| GI Act 1999, s 11(1) | Who may apply: an association of persons or producers, or an organisation or authority established by or under law, representing the interest of the producers | Gate 6, new registration only: an individual trader cannot hold a GI |
 | GI Act 1999, s 11(2)(a)–(e) | What an application must contain: statement of case, class of goods, geographical map, particulars of the indication's appearance, particulars of the producers | The five statutory items on the evidence checklist |
-| GI Act 1999, s 17 | Registration of authorised users — a producer of the goods for which a GI is registered may apply to be registered as an authorised user | The authorised-user route and form GI-3 |
+| GI Act 1999, s 17(1) | Registration of authorised users — any person claiming to be the producer of the goods for which a GI is registered may apply to be registered as an authorised user ([text](https://indiankanoon.org/doc/950133)) | The authorised-user route and form GI-3A; gate 7 "is the applicant a producer?" replaces the producer-body gate there, so an individual is never blocked for not being a body |
+| GI Rules 2002, rule 56(1), as substituted by the GI (Amendment) Rules 2020 | The producer applies in Form GI-3A with a statement of case; a copy is forwarded to the registered proprietor and evidence of that service is enclosed. No joint filing or consent letter ([text](https://www.legitquest.com/act/geographical-indications-of-goods-registration-and-protection-amendment-rules-2020/9525), [Form GI-3A, Goa govt copy](https://gscst.goa.gov.in/wp-content/uploads/2020/10/Authorised-User-Form-IV.pdf); checked 22 Dec 2026) | The authorised-user form note, next steps and its own three-item checklist |
 | GI Act 1999, s 18 | Ten-year term, renewable for further ten-year periods | Stated in the explainer |
 | RA 8293, s 4.1 (Philippines) | The Intellectual Property Code recognises geographical indications as an intellectual property right | The Philippine route |
 | IPOPHL Rules and Regulations on Geographical Indications (2022) | The Philippine GI rules | Named as the governing issuance; its circular number, forms, fees and periods are **not** asserted — they are fields for you to fill |
 
-Forms: **GI-1** for an application for registration and **GI-3** for an authorised user, as used by
-the Geographical Indications Registry. Confirm the current form number, the number of copies and
+Forms: **GI-1** for an application for registration and **GI-3A** for an authorised user ("Registration
+of an authorized user of a registered G.I." in the [IP India forms list](https://ipindia.gov.in/geographical-indications-before-you-apply-forms),
+published 2 May 2026, checked 29 Dec 2026). Confirm the current form number, the number of copies and
 the fee before filing. No Philippine form name or number is asserted at all.
 
 **Not asserted anywhere in this tool:** any fee amount, the number of copies, the opposition
